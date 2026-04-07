@@ -18,9 +18,12 @@ export default function Contacto() {
     };
 
     const res = await fetch("/api/contact", {
-      method: "POST",
-      body: JSON.stringify(formData),
-    });
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify(formData),
+});
 
     const data = await res.json();
 

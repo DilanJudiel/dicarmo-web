@@ -14,7 +14,7 @@ export async function POST(req: Request) {
     });
 
     await transporter.sendMail({
-      from: `"${name}" <${process.env.EMAIL_USER}>`,
+      from: `"Web DiCarmo" <${process.env.EMAIL_USER}>`,
       to: process.env.EMAIL_USER,
       subject: "Nueva cotización",
       html: `
@@ -26,7 +26,6 @@ export async function POST(req: Request) {
     });
 
     return Response.json({ success: true });
-
   } catch (error) {
     console.error(error);
     return Response.json({ success: false });
